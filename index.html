@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZOHIR TARECHE — App Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050508;
+    --surface: #0d0d14;
+    --accent: #00f0ff;
+    --accent2: #ff3cac;
+    --gold: #ffd700;
+    --text: #e8eaf6;
+    --muted: #6b7280;
+    --card: #0f0f1a;
+    --border: rgba(0,240,255,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Tajawal', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    position: fixed;
+    width: 12px; height: 12px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    position: fixed;
+    width: 36px; height: 36px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.15s ease;
+    opacity: 0.5;
+  }
+
+  /* BACKGROUND GRID */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,240,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,240,255,0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* NOISE TEXTURE */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(5,5,8,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-shadow: 0 0 20px var(--accent);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    transition: color 0.3s;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.7rem;
+  }
+
+  .nav-links a:hover { color: var(--accent); text-shadow: 0 0 10px var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 100px 40px 60px;
+    text-align: center;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,240,255,0.08) 0%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  .hero-glow2 {
+    position: absolute;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,60,172,0.06) 0%, transparent 70%);
+    top: 30%; right: 10%;
+    pointer-events: none;
+    animation: pulse 6s ease-in-out infinite reverse;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.7; }
+  }
+
+  .hero-content { position: relative; z-index: 2; }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(0,240,255,0.1);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 6px 20px;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    font-family: 'Orbitron', monospace;
+    margin-bottom: 30px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero-name {
+    font-family: 'Orbitron', monospace;
+    font-weight: 900;
+    font-size: clamp(2.5rem, 8vw, 6rem);
+    line-height: 1;
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+    animation: fadeDown 0.8s 0.2s ease both;
+  }
+
+  .hero-name span {
+    display: block;
+    background: linear-gradient(135deg, #fff 0%, var(--accent) 50%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-title {
+    font-size: 1.1rem;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    margin-bottom: 40px;
+    animation: fadeDown 0.8s 0.4s ease both;
+    font-family: 'Orbitron', monospace;
+    font-weight: 400;
+  }
+
+  .hero-desc {
+    font-size: 1.1rem;
+    color: rgba(232,234,246,0.7);
+    max-width: 500px;
+    margin: 0 auto 50px;
+    line-height: 1.8;
+    animation: fadeDown 0.8s 0.6s ease both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    animation: fadeDown 0.8s 0.8s ease both;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), #0088ff);
+    color: #000;
+    padding: 14px 35px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #fff, var(--accent));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(0,240,255,0.4); }
+  .btn-primary:hover::before { opacity: 0.2; }
+
+  .btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 14px 35px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-family: 'Orbitron', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    transition: all 0.3s;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: 0 0 20px rgba(0,240,255,0.1);
+    transform: translateY(-2px);
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SCROLL INDICATOR */
+  .scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    font-family: 'Orbitron', monospace;
+    animation: fadeDown 1s 1.5s ease both;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    animation: scrollAnim 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollAnim {
+    0%, 100% { transform: scaleY(1); opacity: 1; }
+    50% { transform: scaleY(0.5); opacity: 0.5; }
+  }
+
+  /* SECTIONS */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 100px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    letter-spacing: 0.3em;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--accent);
+    opacity: 0.4;
+  }
+
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 900;
+    margin-bottom: 60px;
+    line-height: 1.2;
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 40px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+    cursor: none;
+  }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,240,255,0.05), transparent 60%);
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .project-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(0,240,255,0.4);
+    box-shadow: 0 20px 60px rgba(0,240,255,0.1);
+  }
+
+  .project-card:hover::before { opacity: 1; }
+
+  .project-card.featured {
+    border-color: rgba(255, 215, 0, 0.3);
+    background: linear-gradient(135deg, #0f0f1a, #1a1500);
+  }
+
+  .project-card.featured::before {
+    background: linear-gradient(135deg, rgba(255,215,0,0.07), transparent 60%);
+  }
+
+  .project-card.featured:hover {
+    border-color: rgba(255,215,0,0.6);
+    box-shadow: 0 20px 60px rgba(255,215,0,0.1);
+  }
+
+  .project-icon {
+    width: 60px; height: 60px;
+    background: linear-gradient(135deg, var(--accent), #0055ff);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 8px 25px rgba(0,240,255,0.3);
+  }
+
+  .project-card.featured .project-icon {
+    background: linear-gradient(135deg, var(--gold), #ff8800);
+    box-shadow: 0 8px 25px rgba(255,215,0,0.3);
+  }
+
+  .project-tag {
+    display: inline-block;
+    background: rgba(0,240,255,0.1);
+    border: 1px solid rgba(0,240,255,0.2);
+    color: var(--accent);
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    font-family: 'Orbitron', monospace;
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .project-card.featured .project-tag {
+    background: rgba(255,215,0,0.1);
+    border-color: rgba(255,215,0,0.2);
+    color: var(--gold);
+  }
+
+  .project-name {
+    font-family: 'Orbitron', monospace;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+    color: #fff;
+  }
+
+  .project-desc {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+  }
+
+  .project-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    position: relative;
+    z-index: 1;
+  }
+
+  .tech-stack {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tech-badge {
+    background: rgba(255,255,255,0.05);
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    color: var(--muted);
+    font-family: 'Orbitron', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  .project-arrow {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 1rem;
+    transition: all 0.3s;
+    flex-shrink: 0;
+  }
+
+  .project-card:hover .project-arrow {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: rotate(-45deg);
+  }
+
+  /* SKILLS */
+  .skills-section {
+    background: var(--surface);
+    margin: 0;
+    max-width: 100%;
+    padding: 100px 40px;
+  }
+
+  .skills-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+
+  .skill-item {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 25px;
+    text-align: center;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-item::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transition: transform 0.3s;
+  }
+
+  .skill-item:hover { transform: translateY(-4px); border-color: rgba(0,240,255,0.3); }
+  .skill-item:hover::after { transform: scaleX(1); }
+
+  .skill-icon { font-size: 2rem; margin-bottom: 12px; }
+
+  .skill-name {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.8rem;
+    color: var(--text);
+    letter-spacing: 0.1em;
+  }
+
+  /* CONTACT */
+  .contact-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-card::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: 50%;
+    transform: translateX(-50%);
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(0,240,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .contact-email {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    color: var(--accent);
+    text-decoration: none;
+    display: inline-block;
+    margin: 30px 0;
+    padding: 15px 30px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    transition: all 0.3s;
+    letter-spacing: 0.05em;
+  }
+
+  .contact-email:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 30px rgba(0,240,255,0.2);
+    background: rgba(0,240,255,0.05);
+  }
+
+  .contact-subtitle {
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-family: 'Orbitron', monospace;
+    letter-spacing: 0.15em;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* FLOATING PARTICLES */
+  .particle {
+    position: fixed;
+    width: 2px; height: 2px;
+    background: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    animation: float linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes float {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-100px) translateX(100px); opacity: 0; }
+  }
+
+  /* SCANLINES */
+  .scanlines {
+    position: fixed;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,240,255,0.01) 2px,
+      rgba(0,240,255,0.01) 4px
+    );
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  /* STAT COUNTER */
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    margin: 60px 0;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'Orbitron', monospace;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--accent);
+    display: block;
+    text-shadow: 0 0 20px rgba(0,240,255,0.5);
+  }
+
+  .stat-label {
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    font-family: 'Orbitron', monospace;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 15px 20px; }
+    .nav-links { display: none; }
+    section { padding: 60px 20px; }
+    .contact-card { padding: 40px 25px; }
+    .stats-row { gap: 30px; }
+    .hero { padding: 80px 20px 60px; }
+  }
+
+  /* REVEAL ANIMATION */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+<div class="scanlines"></div>
+
+<!-- Particles -->
+<div id="particles"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ZT</div>
+  <ul class="nav-links">
+    <li><a href="#projects">المشاريع</a></li>
+    <li><a href="#skills">المهارات</a></li>
+    <li><a href="#contact">التواصل</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">▶ AVAILABLE FOR PROJECTS</div>
+    <h1 class="hero-name">
+      <span>ZOHIR</span>
+      <span style="font-size: 0.6em; color: rgba(255,255,255,0.3); -webkit-text-fill-color: rgba(255,255,255,0.3);">TARECHE</span>
+    </h1>
+    <p class="hero-title">APP DEVELOPER</p>
+    <p class="hero-desc">مطور تطبيقات متخصص في بناء تطبيقات المشاهدة والبث المباشر. أحول الأفكار إلى تطبيقات حقيقية.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">مشاهدة المشاريع ↓</a>
+      <a href="#contact" class="btn-outline">تواصل معي</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>SCROLL</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div style="max-width:1200px; margin:0 auto; padding:0 40px; position:relative; z-index:1;">
+  <div class="stats-row reveal">
+    <div class="stat">
+      <span class="stat-number">2+</span>
+      <span class="stat-label">APPS BUILT</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">100%</span>
+      <span class="stat-label">DEDICATION</span>
+    </div>
+    <div class="stat">
+      <span class="stat-number">∞</span>
+      <span class="stat-label">IDEAS</span>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">01 — PROJECTS</div>
+  <h2 class="section-title reveal">مشاريعي<br><span style="color: var(--muted); font-size: 0.5em; font-weight: 400;">APP PORTFOLIO</span></h2>
+
+  <div class="projects-grid">
+    <!-- ZOHIR SPORTS TV -->
+    <div class="project-card featured reveal">
+      <div class="project-icon">⚽</div>
+      <div class="project-tag">★ FEATURED APP</div>
+      <h3 class="project-name">ZOHIR SPORTS TV</h3>
+      <p class="project-desc">تطبيق متخصص في مشاهدة القنوات الرياضية والمباريات المباشرة. يوفر تجربة بث عالية الجودة لمحبي الرياضة.</p>
+      <div class="project-footer">
+        <div class="tech-stack">
+          <span class="tech-badge">APP CREATOR 24</span>
+          <span class="tech-badge">STREAMING</span>
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+    </div>
+
+    <!-- ZOHIR TV PREMIUM -->
+    <div class="project-card featured reveal" style="animation-delay: 0.1s;">
+      <div class="project-icon">👑</div>
+      <div class="project-tag">★ PREMIUM APP</div>
+      <h3 class="project-name">ZOHIR TV PREMIUM</h3>
+      <p class="project-desc">تطبيق IPTV متكامل يضم مئات القنوات العربية والعالمية. تجربة مشاهدة احترافية بجودة HD.</p>
+      <div class="project-footer">
+        <div class="tech-stack">
+          <span class="tech-badge">APP CREATOR 24</span>
+          <span class="tech-badge">IPTV</span>
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<div class="skills-section" id="skills">
+  <div class="skills-inner">
+    <div class="section-label">02 — SKILLS</div>
+    <h2 class="section-title reveal">مهاراتي التقنية<br><span style="color: var(--muted); font-size: 0.5em; font-weight: 400;">TECH STACK</span></h2>
+
+    <div class="skills-grid">
+      <div class="skill-item reveal">
+        <div class="skill-icon">📱</div>
+        <div class="skill-name">APP CREATOR 24</div>
+      </div>
+      <div class="skill-item reveal">
+        <div class="skill-icon">📺</div>
+        <div class="skill-name">IPTV DEVELOPMENT</div>
+      </div>
+      <div class="skill-item reveal">
+        <div class="skill-icon">🎬</div>
+        <div class="skill-name">STREAMING APPS</div>
+      </div>
+      <div class="skill-item reveal">
+        <div class="skill-icon">🎨</div>
+        <div class="skill-name">UI DESIGN</div>
+      </div>
+      <div class="skill-item reveal">
+        <div class="skill-icon">🚀</div>
+        <div class="skill-name">APP PUBLISHING</div>
+      </div>
+      <div class="skill-item reveal">
+        <div class="skill-icon">⚡</div>
+        <div class="skill-name">OPTIMIZATION</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">03 — CONTACT</div>
+  <h2 class="section-title reveal">تواصل معي<br><span style="color: var(--muted); font-size: 0.5em; font-weight: 400;">LET'S CONNECT</span></h2>
+
+  <div class="contact-card reveal">
+    <p class="contact-subtitle">هل لديك فكرة تطبيق رائعة؟ تواصل معي وسنحولها إلى واقع</p>
+    <a href="mailto:zohirbeta10@gmail.com" class="contact-email">
+      ✉ zohirbeta10@gmail.com
+    </a>
+    <p class="contact-subtitle" style="font-size: 0.85rem; margin-top: 15px;">
+      أرد في أقرب وقت ممكن 🚀
+    </p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span style="color: var(--accent);">ZOHIR TARECHE</span> — APP DEVELOPER © 2025
+  <br>
+  <span style="font-size: 0.65rem; margin-top: 8px; display: block;">BUILT WITH 💙 & CODE</span>
+</footer>
+
+<script>
+  // CUSTOM CURSOR
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0;
+  let ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursor.style.left = mouseX - 6 + 'px';
+    cursor.style.top = mouseY - 6 + 'px';
+  });
+
+  function animateRing() {
+    ringX += (mouseX - ringX - 18) * 0.12;
+    ringY += (mouseY - ringY - 18) * 0.12;
+    ring.style.left = ringX + 'px';
+    ring.style.top = ringY + 'px';
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  document.querySelectorAll('a, button, .project-card, .skill-item').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'scale(2)';
+      ring.style.transform = 'scale(1.5)';
+      ring.style.borderColor = 'var(--accent2)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'scale(1)';
+      ring.style.transform = 'scale(1)';
+      ring.style.borderColor = 'var(--accent)';
+    });
+  });
+
+  // PARTICLES
+  const particlesContainer = document.getElementById('particles');
+  for (let i = 0; i < 20; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.animationDuration = (10 + Math.random() * 20) + 's';
+    p.style.animationDelay = (Math.random() * 15) + 's';
+    p.style.opacity = Math.random() * 0.5;
+    if (Math.random() > 0.5) p.style.background = 'var(--accent2)';
+    particlesContainer.appendChild(p);
+  }
+
+  // SCROLL REVEAL
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // NAV ACTIVE
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 50) {
+      nav.style.background = 'rgba(5,5,8,0.95)';
+    } else {
+      nav.style.background = 'rgba(5,5,8,0.8)';
+    }
+  });
+</script>
+</body>
+</html>
